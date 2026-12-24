@@ -355,6 +355,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Special Event: Falling Confetti (November 3rd)
     initNovemberConfetti();
+
+    // Special Event: Falling Snow (December 25–31)
+    initDecemberSnow();
 });
 
 // Update Hero Statistics
@@ -1937,6 +1940,159 @@ function initNovemberConfetti() {
             if (p.x < -30) p.x = width + 20;
             else if (p.x > width + 30) p.x = -20;
         }
+
+        if (!isPaused) {
+            animationFrameId = requestAnimationFrame(render);
+        }
+    }
+
+    animationFrameId = requestAnimationFrame(render);
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            isPaused = true;
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+        } else {
+            if (isPaused) {
+                isPaused = false;
+                animationFrameId = requestAnimationFrame(render);
+            }
+        }
+    });
+}
+
+// Special Event: December 25-31 Falling Snow
+function isDecemberSnowSeason() {
+    const today = new Date();
+    // JavaScript months are 0-indexed: 0 = January ... 11 = December
+    const isDecSnow = (today.getMonth() === 11 && today.getDate() >= 25 && today.getDate() <= 31);
+    const isTesting = window.location.search.includes('snow=1') || window.location.hash === '#snow';
+    return isDecSnow || isTesting;
+}
+
+function initDecemberSnow() {
+    if (!isDecemberSnowSeason()) return;
+
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const backdrop = document.querySelector('.backdrop');
+    const canvas = document.createElement('canvas');
+    canvas.id = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.position = 'fixed';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '0';
+
+    if (backdrop) {
+        backdrop.appendChild(canvas);
+    } else {
+        document.body.prepend(canvas);
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    function getSnowPalette() {
+        const theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'light') {
+            return ['#94a3b8', '#a8bed8', '#cbd5e1'];
+        }
+        return ['#ffffff', '#e8f3ff', '#cfe6ff'];
+    }
+
+    let snowPalette = getSnowPalette();
+
+    const observer = new MutationObserver(() => {
+        snowPalette = getSnowPalette();
+    });
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'data-css-theme', 'class', 'style']
+    });
+
+    const flakeCount = width < 768 ? 50 : 95;
+    const flakes = [];
+
+    function createFlake(initial = false) {
+        const radius = Math.random() * 3.0 + 1.2;
+        const sizeRatio = (radius - 1.2) / 3.0;
+        return {
+            x: Math.random() * width,
+            y: initial ? Math.random() * (height + 30) - 15 : -10 - Math.random() * 25,
+            radius: radius,
+            speedY: 0.45 + sizeRatio * 1.1,
+            speedX: (Math.random() - 0.5) * 0.35,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.01,
+            swayAmp: Math.random() * 0.65 + 0.25,
+            opacity: Math.random() * 0.5 + 0.35,
+            colorIndex: Math.floor(Math.random() * 3)
+        };
+    }
+
+    for (let i = 0; i < flakeCount; i++) {
+        flakes.push(createFlake(true));
+    }
+
+    let animationFrameId = null;
+    let isPaused = false;
+
+    function render() {
+        if (typeof isEggTriggered !== 'undefined' && isEggTriggered) {
+            if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+            observer.disconnect();
+            window.removeEventListener('resize', resizeCanvas);
+            return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+
+            f.y += f.speedY;
+            f.x += Math.sin(f.sway) * f.swayAmp + f.speedX;
+            f.sway += f.swaySpeed;
+
+            ctx.globalAlpha = f.opacity;
+            ctx.fillStyle = snowPalette[f.colorIndex % snowPalette.length];
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (f.y > height + 10) {
+                flakes[i] = createFlake(false);
+            }
+            if (f.x < -15) f.x = width + 10;
+            else if (f.x > width + 15) f.x = -10;
+        }
+
+        ctx.globalAlpha = 1;
 
         if (!isPaused) {
             animationFrameId = requestAnimationFrame(render);

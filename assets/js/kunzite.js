@@ -104,7 +104,7 @@ window.kunziteData = [
         buildDate: "2026-12-25",
         isForcePush: true,
         cssSuffix: "-brown",
-        downloadUrl: "https://drive.google.com/file/d/1ZV8plJVOo--5XPCez1xQAC3ZLdB6SBuk/view?usp=sharing",
+        downloadUrl: "https://drive.google.com/file/d/1C17AH3pECS6HnCYqkLJtqsLBh9floz3u/view?usp=sharing",
         banner: "assets/roms/kunzite/cos17gl/banner.webp",
         screenshots: [
             "assets/roms/kunzite/cos17gl/1.webp",

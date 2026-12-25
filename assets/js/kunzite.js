@@ -1,27 +1,5 @@
 window.kunziteData = [
     {
-        id: "kun_cos16",
-        name: "ColorOS 16 CN",
-        category: "Non-Xiaomi",
-        device: "Xiaomi REDMI Note 15 5G (kunzite)",
-        version: "Android 16 (Hotfix)",
-        buildDate: "2026-8-23",
-        cssSuffix: "-gold",
-        downloadUrl: "",
-        banner: "assets/roms/kunzite/cos16/banner.webp",
-        screenshots: [
-            "assets/roms/kunzite/cos16/1.webp",
-            "assets/roms/kunzite/cos16/2.webp",
-            "assets/roms/kunzite/cos16/3.webp",
-            "assets/roms/kunzite/cos16/4.webp",
-            "assets/roms/kunzite/cos16/5.webp",
-            "assets/roms/kunzite/cos16/6.webp"
-        ],
-        description: "> *\"A dream as real as Golden Flowers\"*\n\n### Notes\n- **Clean Flash Mandatory:** Perform a complete clean flash\n- Let the ROM settle for a few minutes after initial boot (may lag temporarily while compiling caches)\n- Non-rooted by default and shipped with OrangeFox Recovery\n\n### Changes\n- Fixed prebuilt GCAM crash\n- Fixed Google Play Store compatibility issues\n- Fixed Face Unlock *(after enrolling, go to Face Unlock settings, toggle Screen Unlock off and re-enable)*\n- Fixed App Lock functionality\n- Fixed missing Ring Mode options\n- Fixed SuperVOOC fast charging display\n- General system improvements and responsiveness fixes\n\n### Known Issues\n- Fingerprint on Display (FOD) not working\n- Light sensor (auto-brightness) and IR Blaster not working\n- Please report any other bugs encountered to the maintainer",
-        flashInstruction: "### Installation Steps\n1. Flash [OrangeFox Recovery](https://t.me/KunziteIDUpdates/38) (or [Mirror Recovery](https://t.me/archivebsct2/35))\n2. Flash the ROM zip file (recommended via Internal Storage or ADB Sideload)\n3. Format Data\n4. *(Optional)* Flash [region-matching firmware](https://sourceforge.net/projects/wakacaw-project/files/kunzite/fw/)\n5. Reboot to system *(if you see a \"No OS Installed\" warning after flashing, safely ignore it)*\n\n> ⚠️ **Warning:** Do NOT flash from ZKOS as it will make the device unbootable!",
-        credits: "- @KanagawaYamadaVTeacher, @eepyvanagrand for porting base, instructions and fixes\n- @getthefckoutofheree for app lock fix\n- @heybyben for AOSP vendor and OrangeFox\n- @iDeadXD for kernel\n- @rianixia for original VOOC fix\n- @SM6475 for assistance\n- @ProjectUnknown01 for RapidFlasher"
-    },
-    {
         id: "kun_nos5",
         name: "NothingOS 5 BETA",
         category: "Non-Xiaomi",
@@ -29,6 +7,7 @@ window.kunziteData = [
         version: "Android 17 (Initial)",
         buildDate: "2026-09-20",
         cssSuffix: "-gold",
+        isRevoked: true,
         downloadUrl: "https://drive.google.com/file/d/1-tlzzDJ6QjcvHy4jW23f1SDFvDLKGCVy/view?usp=sharing",
         banner: "assets/roms/kunzite/nos5/banner.webp",
         screenshots: [
@@ -121,11 +100,11 @@ window.kunziteData = [
         name: "ColorOS 17 Global",
         category: "Non-Xiaomi",
         device: "Xiaomi REDMI Note 15 5G (kunzite)",
-        version: "Android 17 (Initial)",
-        buildDate: "2026-11-25",
+        version: "Android 17 (Rebase)",
+        buildDate: "2026-12-25",
         isForcePush: true,
-        cssSuffix: "-red",
-        downloadUrl: "https://drive.google.com/file/d/1C17AH3pECS6HnCYqkLJtqsLBh9floz3u/view?usp=sharing",
+        cssSuffix: "-brown",
+        downloadUrl: "https://drive.google.com/file/d/1ZV8plJVOo--5XPCez1xQAC3ZLdB6SBuk/view?usp=sharing",
         banner: "assets/roms/kunzite/cos17gl/banner.webp",
         screenshots: [
             "assets/roms/kunzite/cos17gl/1.webp",
@@ -135,8 +114,8 @@ window.kunziteData = [
             "assets/roms/kunzite/cos17gl/5.webp",
             "assets/roms/kunzite/cos17gl/6.webp"
         ],
-        description: "> *\"A fallen stars will eventually land in northern\"*\n\n### Notes\n- **Clean Flash Mandatory:** Perform a complete clean flash\n- Let the ROM settle for a few minutes after initial boot (may lag temporarily while compiling caches)\n- Non-rooted by default and shipped with OrangeFox Recovery\n- Disabled some UI blurs (and glass) and animations (you can change it by using *\"deltacore cmd oplus_anim\"* in any terminal with root)\n- Bypass charging is fully supported\n- After enrolling Face Unlock, go to Face Unlock settings, toggle Screen Unlock off and re-enable\n- **NOT RECOMMENDED to change kernel as it may result in kernel panic**\n- **Do NOT update Chrome, use the prebuilt version**\n\n### Known Issues\n- Copy data feature in Setup Wizard may not work (dont use it)\n- Please report any other bugs encountered to the maintainer",
-        flashInstruction: "### Installation Steps\n1. Flash [OrangeFox Recovery](https://t.me/KunziteIDUpdates/38) (or [Mirror Recovery](https://t.me/archivebsct2/35))\n2. Flash the ROM zip file (recommended via Internal Storage or ADB Sideload)\n3. Format Data\n4. *(Optional)* Flash [region-matching firmware](https://sourceforge.net/projects/wakacaw-project/files/kunzite/fw/)\n5. Reboot to system *(if you see a \"No OS Installed\" warning after flashing, safely ignore it)*",
+        description: "> *\"A fallen stars will eventually land in northern\"*\n\n### Notes\n- **Clean Flash Mandatory:** Perform a complete clean flash\n- Let the ROM settle for a few minutes after initial boot (you can also run **Optimize System Apps (ART)** in DeltaCore Settings to speed up post-install optimization)\n- Non-rooted by default and shipped with OrangeFox Recovery\n- Ships in **Full** mode by default (with **Mid** animation level); switch modes, animation levels, or SystemUI blur anytime in **Settings > System & updates > DeltaCore** without root\n- Bypass charging is fully supported\n- Rebased from OPPO Reno 14F\n- **STRICTLY DO NOT change the kernel — flashing another kernel WILL cause a kernel panic**\n\n### Changelog\n- Added DeltaCore menu in Settings > System & updates to switch performance modes, animation levels, and system actions easily without terminal or root\n- Added SystemUI Local Blur (Level 2) toggle for Light High animation level\n- Added one-tap System Apps ART optimization to pre-compile core ColorOS & system packages and reduce post-update lag\n- Set Full mode as the default on first boot with automatic mode, animation level, and blur persistence across reboots\n- Added prebuilt Mi Camera (MiCam)\n- Added adaptive thermal management via custom Thermal AIDL HAL\n- Integrated additional reverse-engineered OPlus HALs for better system compatibility\n- Added OPlus kernel drivers for improved hardware integration\n- Fixed in-game audio issues\n- Fixed Dolby Atmos audio processing\n- Fixed NANDSwap / HybridSwap memory expansion\n- Fixed display color modes and screen calibration\n- Fixed charging driver behavior and stability\n- Fixed Fingerprint on Display (FOD) getting stuck due to watchdog timeouts\n- Fixed background crashes in QtiDataServices and CA Certificate services\n\n### Known Issues\n- Please report any other bugs encountered to the maintainer",
+        flashInstruction: "### Installation Steps\n1. Flash [OrangeFox Recovery](https://t.me/KunziteIDUpdates/38) (or [Mirror Recovery](https://t.me/archivebsct2/35))\n2. Flash the ROM zip file (recommended via Internal Storage or ADB Sideload)\n3. Format Data\n4. *(Optional)* Flash [region-matching firmware](https://sourceforge.net/projects/wakacaw-project/files/kunzite/fw/)\n5. Reboot to system *(if you see a \"No OS Installed\" warning after flashing, safely ignore it)*\n\n### Note\n- It is recommended to flash Stock ROM first as a precaution before installing this ROM.",
         credits: "- @KanagawaYamadaVTeacher, @eepyvanagrand, @rianixia, @hoshikv, @Raphraphan, [LazyBonesLZY](https://github.com/LazyBonesLZY), [slakkystar](https://github.com/slakkystar), @makartos, @UralRedux for help, guides, fixes\n- @heybyben for OrangeFox\n- @iDeadXD for kernel\n- @makartos, @SM6475, @UralRedux, @rolarix for testing\n- @ProjectUnknown01 for original RapidFlasher"
     }
 ];
